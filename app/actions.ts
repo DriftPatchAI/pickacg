@@ -4,7 +4,7 @@ import { headers } from "next/headers"
 import { createClient, cacheExchange, fetchExchange } from "urql"
 import { registerUrql } from '@urql/next/rsc'
 import { format, subDays, eachDayOfInterval, fromUnixTime, getUnixTime } from 'date-fns'
-import { toZonedTime } from 'date-fns-tz'
+import { TZDate } from '@date-fns/tz'
 
 import { auth } from "@/lib/auth"
 import { Category, Character, Relation } from "@/lib/constants"
@@ -313,7 +313,7 @@ export async function activityOf(identifier: string): Promise<Record<string, num
         ]
     }
 
-    const formattedDate = (date: Date) => format(toZonedTime(date, timeZone), 'yyyy-MM-dd')
+    const formattedDate = (date: Date) => format(new TZDate(date, timeZone), 'yyyy-MM-dd')
     return (await fetchTimeline(3)).reduce((acc, { createdAt }) => {
         const dateStr = formattedDate(fromUnixTime(createdAt))
         if (dateStr in acc) { acc[dateStr]++ }
