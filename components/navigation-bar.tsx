@@ -3,7 +3,7 @@
 import useSWR from "swr"
 import Image from "next/image"
 import Link from "next/link"
-import { User, LogOut } from "lucide-react"
+import { User, LogOut } from "lucide-react" // No change needed as it's already using lucide-react
 import { SiGithub } from "react-icons/si"
 
 import { Button } from "@/components/ui/button"
